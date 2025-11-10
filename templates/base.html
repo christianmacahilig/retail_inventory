@@ -4,10 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jeany's Retail Store Inventory</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/Retail_Logo.png') }}">
+  
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
   <style>
-    body { background-color: #f9f9f9; overflow-x: hidden; }
-    .card-img-top { height: 220px; object-fit: contain; }
+    body {
+      background-color: #f9f9f9;
+      overflow-x: hidden;
+    }
 
     /* Navbar */
     .navbar-brand {
@@ -22,6 +30,37 @@
       object-fit: cover;
       border-radius: 50%;
       border: 2px solid #f0f0f0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 230px;
+      height: 100%;
+      background-color: #fff;
+      border-right: 1px solid #eee;
+      padding-top: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #f1f1f1;
+      color: #000;
+    }
+    .sidebar i {
+      font-size: 1.2rem;
     }
 
     /* Header Section */
@@ -55,6 +94,28 @@
       color: #555;
       margin: 0;
     }
+
+    /* Main content */
+    .main-content {
+      margin-left: 250px;
+      padding: 90px 20px 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        border-right: none;
+        box-shadow: none;
+      }
+      .main-content {
+        margin-left: 0;
+        padding-top: 100px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -65,29 +126,45 @@
         <img src="{{ url_for('static', filename='images/Retail_Logo.png') }}" alt="Store Logo">
         Jeany's Sari-Sari Store
       </a>
-      <a href="{{ url_for('add_item') }}" class="btn btn-dark btn-sm">+ Add Item</a>
+      <a href="{{ url_for('add_item') }}" class="btn btn-dark btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Add Item
+      </a>
     </div>
   </nav>
 
-  <!-- Header Section (Logo + Text) -->
-  <div class="container" style="margin-top: 100px;">
-    <div class="header-section" id="header">
-      <img src="{{ url_for('static', filename='images/Retail_Logo.png') }}" alt="Store Logo" class="header-logo">
-      <div class="header-text">
-        <h2>Welcome to Jeany's Sari-Sari Store</h2>
-        <p>Your one-stop shop for daily essentials</p>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+      <i class="bi bi-bar-chart-line"></i> Dashboard
+    </a>
+    <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">
+      <i class="bi bi-box-seam"></i> Inventory
+    </a>
+    <a href="{{ url_for('add_item') }}" class="{% if request.endpoint == 'add_item' %}active{% endif %}">
+      <i class="bi bi-plus-circle"></i> Add Item
+    </a>
+  </div>
+
+  <!-- Header Section -->
+  <div class="main-content">
+    <div class="container">
+      <div class="header-section" id="header">
+        <img src="{{ url_for('static', filename='images/Retail_Logo.png') }}" alt="Store Logo" class="header-logo">
+        <div class="header-text">
+          <h2>Welcome to Jeany's Sari-Sari Store</h2>
+          <p>We Got it all sa Tindahan ni Aling Nene</p>
+        </div>
       </div>
+
+      <!-- Dynamic Page Content -->
+      {% block content %}{% endblock %}
     </div>
   </div>
 
-  <!-- Main Content -->
-  <div class="container my-4">
-    {% block content %}{% endblock %}
-  </div>
-
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Fade-in scroll effect
+    // Fade-in header scroll effect
     window.addEventListener('scroll', () => {
       const header = document.getElementById('header');
       const rect = header.getBoundingClientRect();
@@ -96,7 +173,7 @@
       }
     });
 
-    // Initial load fade
+    // Initial fade-in on load
     window.addEventListener('load', () => {
       const header = document.getElementById('header');
       setTimeout(() => header.classList.add('visible'), 300);
