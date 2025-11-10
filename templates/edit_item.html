@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Edit Item</h3>
+<form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Category</label>
+        <input type="text" name="category" value="{{ item.category }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Item Name</label>
+        <input type="text" name="item_name" value="{{ item.item_name }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Current Image</label><br>
+        {% if item.image %}
+            <img src="{{ url_for('static', filename='images/' + item.image) }}" width="120" class="rounded">
+        {% else %}
+            <p>No image uploaded</p>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        <label>Change Image</label>
+        <input type="file" name="image" class="form-control" accept="image/*">
+    </div>
+    <div class="mb-3">
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="{{ item.quantity }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Price</label>
+        <input type="number" step="0.01" name="price" value="{{ item.price }}" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+{% endblock %}
